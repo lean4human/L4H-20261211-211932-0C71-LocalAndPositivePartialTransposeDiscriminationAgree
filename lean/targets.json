@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-211932-0C71-LocalAndPositivePartialTransposeDiscriminationAgree",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every integer $n\\ge 2$ and every orthonormal basis $\\{\\psi_\\ell:\\ell\\in L\\}$ of $\\mathbb C^n\\otimes\\mathbb C^n$ consisting of locally diagonal orthogonally invariant (LDOI) pure states, give each of the $n^2$ labels in $L$ prior probability $1/n^2$. Write this ensemble as $\\mathcal E$. Does the supremum of the average success probability over local operations and classical communication (LOCC) equal the optimum over positive-partial-transpose (PPT) measurements for every such ensemble?\n$$\\operatorname{opt}_{\\mathrm{LOCC}}(\\mathcal E)=\\operatorname{opt}_{\\mathrm{PPT}}(\\mathcal E).$$",
+          "title": "Do local and positive-partial-transpose measurements distinguish every uniform LDOI basis equally well?",
+          "value": "Determine whether positive partial transpose is an exact relaxation of local discrimination with classical communication for every uniform orthonormal LDOI basis ensemble."
+        },
+        "zh": {
+          "statement": "对每个整数 $n\\ge 2$，以及 $\\mathbb C^n\\otimes\\mathbb C^n$ 中每组由局部对角正交不变（LDOI）纯态构成的正交归一基 $\\{\\psi_\\ell:\\ell\\in L\\}$，给 $L$ 中的 $n^2$ 个标签各赋予先验概率 $1/n^2$，所得系综记为 $\\mathcal E$。对每个这样的系综，局部操作与经典通信（LOCC）测量的平均成功概率上确界是否等于正部分转置（PPT）测量的最优值？\n$$\\operatorname{opt}_{\\mathrm{LOCC}}(\\mathcal E)=\\operatorname{opt}_{\\mathrm{PPT}}(\\mathcal E).$$",
+          "title": "每组等先验正交归一 LDOI 基的 LOCC 与 PPT 判别成功率是否相同？",
+          "value": "判定在每组等先验正交归一 LDOI 基的最小错误判别中，PPT 松弛是否总能给出 LOCC 的上确界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Nathaniel Johnston",
+          "Vincent Russo"
+        ],
+        "locator": "Section Four, first open question in the conclusion, page twenty. See also the discussion before Corollary Sixteen on page seventeen.",
+        "path": "README.md",
+        "prior_credit": "Johnston and Russo posed the universal equality question and proved equality under the hypotheses of Corollaries Eleven and Twelve. Chitambar and coauthors established the LOCC closure inclusions used to express the supremum.",
+        "revision": "00746e9653503e90f8d943f82f68670cf8fd81ab",
+        "sha256": "c064c007feee83b3ce40ad4ca7f424200b6dee966a25b8b5abf527422c4eb848"
+      },
+      "state": "preparing",
+      "target_digest": "fd569b012b5a292e77ed8b8e50e4e1d57a72ea46d355393ee7d0115c0352f6ea"
+    }
+  }
 }
