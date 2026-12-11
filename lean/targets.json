@@ -24,6 +24,30 @@
           "value": "判定在每组等先验正交归一 LDOI 基的最小错误判别中，PPT 松弛是否总能给出 LOCC 的上确界。"
         }
       },
+      "review": {
+        "boundary_cases": "Local dimension two belongs to the quantifier. Computational product vectors, zero effects, and zero communication rounds are allowed by the definitions.",
+        "correspondence": {
+          "conclusion": "Local operations with classical communication and positive partial transpose measurements are compared using optimal average correct guess probability for each permitted ensemble. The minimum-error formulation supplies no inconclusive outcome.",
+          "correspondence": "Full dimension makes the orthonormal family a basis. Character blocks implement the sign invariance. The compact positive partial transpose feasible set attains its supremum, and continuity of success under local protocol closure identifies the finite-round supremum with the paper value.",
+          "definitions": "The two local spaces are complex Euclidean spaces of the same finite dimension. The rank-one projector condition is the fixed-point condition of the sign twirl. The positive partial transpose measurement uses positivity of each effect and its first partial transpose.",
+          "hypotheses": "The dimension is an integer at least two. All basis vectors are orthonormal, all projectors are invariant, the basis spans the entire tensor product, and each basis label has the same prior probability.",
+          "reviewer": "site-review-s1Og8PdhtU0tVXSmZakZv3fBa-63Edw3APg2PVo2K-Y",
+          "scope": "The source expressly states the universal question. The Fourier lower-bound question, the proposed universal half bound, the change of prior research direction and the conjecture on unambiguous discrimination are distinct questions.",
+          "source_statement": "The first open question in Section Four on page twenty of the fixed Johnston and Russo preprint asks whether the local discrimination supremum equals the positive partial transpose optimum for every uniform orthonormal LDOI basis. The paragraph before Corollary Sixteen reiterates it."
+        },
+        "dependencies": "The frozen Lean target imports Mathlib. Its paper correspondence uses the primary source definition of the sign twirl and the cited LOCC closure theorem, together with finite-dimensional compactness.",
+        "domains": "The joint state is a complex coordinate vector on an ordered pair of finite local indices, the effects are complex square matrices on that space, the protocol history is finite and all success values are real.",
+        "evidence": {
+          "audit_sha256": "2ecfcb7787e138ad5f3751065a8fd35666c16cf57f46584471920f7daa64d91a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b3e0a24b6aa188ee354228fde23ae8166ada89b6ed8caa4baa0b826865e78db2"
+        },
+        "nonvacuity": "The computational basis gives a valid ensemble for every dimension in scope. Guessing a fixed label gives a feasible measurement in both classes and correct identification probabilities are bounded by one.",
+        "preparer": "site-publication-00746e9653503e90f8d943f82f68670cf8fd81ab",
+        "reviewer": "site-review-s1Og8PdhtU0tVXSmZakZv3fBa-63Edw3APg2PVo2K-Y",
+        "source_sha256": "c064c007feee83b3ce40ad4ca7f424200b6dee966a25b8b5abf527422c4eb848",
+        "target_digest": "fd569b012b5a292e77ed8b8e50e4e1d57a72ea46d355393ee7d0115c0352f6ea"
+      },
       "source": {
         "authors": [
           "Nathaniel Johnston",
@@ -35,7 +59,7 @@
         "revision": "00746e9653503e90f8d943f82f68670cf8fd81ab",
         "sha256": "c064c007feee83b3ce40ad4ca7f424200b6dee966a25b8b5abf527422c4eb848"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "fd569b012b5a292e77ed8b8e50e4e1d57a72ea46d355393ee7d0115c0352f6ea"
     }
   }
