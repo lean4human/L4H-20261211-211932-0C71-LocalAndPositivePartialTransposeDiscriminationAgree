@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every integer $n\\ge 2$ and every orthonormal basis $\\{\\psi_\\ell:\\ell\\in L\\}$ of $\\mathbb C^n\\otimes\\mathbb C^n$ consisting of locally diagonal orthogonally invariant (LDOI) pure states, give each of the $n^2$ labels in $L$ prior probability $1/n^2$. Write this ensemble as $\\mathcal E$. Does the supremum of the average success probability over local operations and classical communication (LOCC) equal the optimum over positive-partial-transpose (PPT) measurements for every such ensemble?",
+      "id": "dimension-basis-uniform-prior",
+      "lean_fragment": "  ∀ n : ℕ, 2 ≤ n →\n    let Label := Fin n × Fin n\n    let State := Label → ℂ\n    let Operator := Matrix Label Label ℂ\n    let LocalOperator := Matrix (Fin n) (Fin n) ℂ\n    let inner := fun (v w : State) =>\n      Finset.univ.sum fun x : Label => star (v x) * w x\n    let orthonormal := fun (basis : Label → State) =>\n      ∀ i j : Label, inner (basis i) (basis j) = (if i = j then 1 else 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $\\rho_\\ell=|\\psi_\\ell\\rangle\\langle\\psi_\\ell|$. In the computational basis, LDOI means that $(D\\otimes D)\\rho_\\ell(D\\otimes D)=\\rho_\\ell$ for every diagonal sign matrix $D$ with diagonal entries in $\\{-1,1\\}$. Equivalently, the matrix of each $\\rho_\\ell$ vanishes between the diagonal subspace spanned by the vectors $|i,i\\rangle$ and the two-dimensional subspaces spanned by $|i,j\\rangle,|j,i\\rangle$ for $i<j$, and between distinct such two-dimensional subspaces.",
+      "id": "ldoi-projectors",
+      "lean_fragment": "    let ldoi := fun (v : State) =>\n      ∀ x y : Label,\n        ¬ (x = y ∨ (x.1 = x.2 ∧ y.1 = y.2) ∨ x = (y.2, y.1)) →\n          v x * star (v y) = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A measurement has one outcome per guess $\\ell\\in L$, with positive semidefinite effects $M_\\ell$ summing to the identity. Its average probability of a correct guess is\n$$\\frac{1}{n^2}\\sum_{\\ell\\in L}\\langle\\psi_\\ell,M_\\ell\\psi_\\ell\\rangle.$$",
+      "id": "povm-and-average-success",
+      "lean_fragment": "    let expectation := fun (M : Operator) (v : State) =>\n      (Finset.univ.sum fun x : Label =>\n        Finset.univ.sum fun y : Label => star (v x) * M x y * v y).re\n    let positive := fun (M : Operator) =>\n      M.conjTranspose = M ∧ ∀ v : State, 0 ≤ expectation M v",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The PPT class additionally requires $M_\\ell^{T_A}\\succeq 0$ for every $\\ell$, where $T_A$ transposes the first subsystem in the computational basis. The PPT optimum is attained. LOCC uses local quantum operations with arbitrary rounds of classical communication. The same LOCC supremum can be taken over finite-round protocols, by the LOCC closure inclusions and continuity of the objective.",
+      "id": "ppt-admissibility-and-optimum",
+      "lean_fragment": "      let pptScores : Set ℝ := {p : ℝ |\n        ∃ M : Label → Operator,\n          (∀ l : Label, positive (M l) ∧ positive (partialTranspose (M l))) ∧\n          Finset.univ.sum M = 1 ∧\n          p = weight * Finset.univ.sum (fun l : Label => expectation (M l) (basis l))}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The PPT class additionally requires $M_\\ell^{T_A}\\succeq 0$ for every $\\ell$, where $T_A$ transposes the first subsystem in the computational basis. The PPT optimum is attained. LOCC uses local quantum operations with arbitrary rounds of classical communication. The same LOCC supremum can be taken over finite-round protocols, by the LOCC closure inclusions and continuity of the objective.",
+      "id": "locc-carrier-and-score",
+      "lean_fragment": "      let loccScores : Set ℝ := {p : ℝ |\n        ∃ rounds width : ℕ, 0 < width ∧\n          ∃ (alice : List (Fin width) → Bool)\n            (kraus : List (Fin width) → Fin width → LocalOperator)\n            (guess : List (Fin width) → Label)\n            (state : List (Fin width) → Label → State),\n            state [] = basis ∧\n            (∀ h : List (Fin width), h.length < rounds →\n              (Finset.univ.sum (fun a : Fin width => (kraus h a).conjTranspose * kraus h a) = 1) ∧\n              (∀ (a : Fin width) (l : Label),\n                state (a :: h) l =\n                  if alice h = true then actAlice (kraus h a) (state h l)\n                  else actBob (kraus h a) (state h l))) ∧\n            p = weight * (Finset.univ.sum fun l : Label =>\n              Finset.univ.sum fun (path : Fin rounds → Fin width) =>\n                let h := List.ofFn path\n                if guess h = l then\n                  Finset.univ.sum fun x : Label => Complex.normSq (state h l x)\n                else 0)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every integer $n\\ge 2$ and every orthonormal basis $\\{\\psi_\\ell:\\ell\\in L\\}$ of $\\mathbb C^n\\otimes\\mathbb C^n$ consisting of locally diagonal orthogonally invariant (LDOI) pure states, give each of the $n^2$ labels in $L$ prior probability $1/n^2$. Write this ensemble as $\\mathcal E$. Does the supremum of the average success probability over local operations and classical communication (LOCC) equal the optimum over positive-partial-transpose (PPT) measurements for every such ensemble?\n$$\\operatorname{opt}_{\\mathrm{LOCC}}(\\mathcal E)=\\operatorname{opt}_{\\mathrm{PPT}}(\\mathcal E).$$",
+      "id": "universal-equality",
+      "lean_fragment": "            p = weight * (Finset.univ.sum fun l : Label =>\n              Finset.univ.sum fun (path : Fin rounds → Fin width) =>\n                let h := List.ofFn path\n                if guess h = l then\n                  Finset.univ.sum fun x : Label => Complex.normSq (state h l x)\n                else 0)}\n      sSup loccScores = sSup pptScores",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-00746e9653503e90f8d943f82f68670cf8fd81ab",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition encodes the full uniform basis question. It uses invariant pure state projectors, positive partial transpose effects, and a supremum over finite adaptive local protocols to compare the same correct identification probability.",
+      "credit": "Nathaniel Johnston and Vincent Russo posed the universal equality question and gave equality for two qubits and other subclasses. Eric Chitambar, Debbie Leung, Laura Mančinska, Maris Ozols and Andreas Winter established the closure inclusions for local protocols.",
+      "motivation": "Positive partial transpose provides a semidefinite relaxation of state discrimination by local operations and classical communication. The authors ask whether the relaxation preserves optimal success for every equally likely orthonormal basis of locally diagonal orthogonally invariant pure states.",
+      "statement": "For every integer $n\\ge 2$ and every orthonormal basis $\\{\\psi_\\ell:\\ell\\in L\\}$ of $\\mathbb C^n\\otimes\\mathbb C^n$ consisting of locally diagonal orthogonally invariant (LDOI) pure states, give each of the $n^2$ labels in $L$ prior probability $1/n^2$. Write this ensemble as $\\mathcal E$. Does the supremum of the average success probability over local operations and classical communication (LOCC) equal the optimum over positive-partial-transpose (PPT) measurements for every such ensemble?\n$$\\operatorname{opt}_{\\mathrm{LOCC}}(\\mathcal E)=\\operatorname{opt}_{\\mathrm{PPT}}(\\mathcal E).$$",
+      "title": "Do local and positive-partial-transpose measurements distinguish every uniform LDOI basis equally well?"
+    },
+    "zh": {
+      "contribution": "冻结命题刻画完整的等先验基判别问题。它用纯态投影的不变性规定基的范围，用正部分转置条件规定测量效应，并以有限轮自适应局部协议的上确界比较同一正确识别概率。",
+      "credit": "Nathaniel Johnston 与 Vincent Russo 提出普遍等值问题，并证明双量子比特及其他特定基的等值。Eric Chitambar、Debbie Leung、Laura Mančinska、Maris Ozols 与 Andreas Winter 建立了局部协议类之间的闭包包含关系。",
+      "motivation": "正部分转置测量给出了局部操作与经典通信判别的半定松弛。作者询问，对于每组由局部对角正交不变纯态组成且先验均匀的正交归一基，这项松弛是否保持最优正确识别概率。",
+      "statement": "对每个整数 $n\\ge 2$，以及 $\\mathbb C^n\\otimes\\mathbb C^n$ 中每组由局部对角正交不变（LDOI）纯态构成的正交归一基 $\\{\\psi_\\ell:\\ell\\in L\\}$，给 $L$ 中的 $n^2$ 个标签各赋予先验概率 $1/n^2$，所得系综记为 $\\mathcal E$。对每个这样的系综，局部操作与经典通信（LOCC）测量的平均成功概率上确界是否等于正部分转置（PPT）测量的最优值？\n$$\\operatorname{opt}_{\\mathrm{LOCC}}(\\mathcal E)=\\operatorname{opt}_{\\mathrm{PPT}}(\\mathcal E).$$",
+      "title": "每组等先验正交归一 LDOI 基的 LOCC 与 PPT 判别成功率是否相同？"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-211932-0C71-LocalAndPositivePartialTransposeDiscriminationAgree",
+  "review_scope": {
+    "boundary_cases": "Local dimension two belongs to the quantifier. Computational product vectors, zero effects, and zero communication rounds are allowed by the definitions.",
+    "correspondence": {
+      "conclusion": "Local operations with classical communication and positive partial transpose measurements are compared using optimal average correct guess probability for each permitted ensemble. The minimum-error formulation supplies no inconclusive outcome.",
+      "correspondence": "Full dimension makes the orthonormal family a basis. Character blocks implement the sign invariance. The compact positive partial transpose feasible set attains its supremum, and continuity of success under local protocol closure identifies the finite-round supremum with the paper value.",
+      "definitions": "The two local spaces are complex Euclidean spaces of the same finite dimension. The rank-one projector condition is the fixed-point condition of the sign twirl. The positive partial transpose measurement uses positivity of each effect and its first partial transpose.",
+      "hypotheses": "The dimension is an integer at least two. All basis vectors are orthonormal, all projectors are invariant, the basis spans the entire tensor product, and each basis label has the same prior probability.",
+      "reviewer": "site-review-s1Og8PdhtU0tVXSmZakZv3fBa-63Edw3APg2PVo2K-Y",
+      "scope": "The source expressly states the universal question. The Fourier lower-bound question, the proposed universal half bound, the change of prior research direction and the conjecture on unambiguous discrimination are distinct questions.",
+      "source_statement": "The first open question in Section Four on page twenty of the fixed Johnston and Russo preprint asks whether the local discrimination supremum equals the positive partial transpose optimum for every uniform orthonormal LDOI basis. The paragraph before Corollary Sixteen reiterates it."
+    },
+    "dependencies": "The frozen Lean target imports Mathlib. Its paper correspondence uses the primary source definition of the sign twirl and the cited LOCC closure theorem, together with finite-dimensional compactness.",
+    "domains": "The joint state is a complex coordinate vector on an ordered pair of finite local indices, the effects are complex square matrices on that space, the protocol history is finite and all success values are real.",
+    "nonvacuity": "The computational basis gives a valid ensemble for every dimension in scope. Guessing a fixed label gives a feasible measurement in both classes and correct identification probabilities are bounded by one.",
+    "preparer": "site-publication-00746e9653503e90f8d943f82f68670cf8fd81ab",
+    "reviewer": "site-review-s1Og8PdhtU0tVXSmZakZv3fBa-63Edw3APg2PVo2K-Y",
+    "source_sha256": "c064c007feee83b3ce40ad4ca7f424200b6dee966a25b8b5abf527422c4eb848",
+    "target_digest": "fd569b012b5a292e77ed8b8e50e4e1d57a72ea46d355393ee7d0115c0352f6ea"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Nathaniel Johnston",
+      "Vincent Russo"
+    ],
+    "locator": "Section Four, first open question in the conclusion, page twenty. See also the discussion before Corollary Sixteen on page seventeen.",
+    "path": "README.md",
+    "prior_credit": "Johnston and Russo posed the universal equality question and proved equality under the hypotheses of Corollaries Eleven and Twelve. Chitambar and coauthors established the LOCC closure inclusions used to express the supremum.",
+    "revision": "00746e9653503e90f8d943f82f68670cf8fd81ab",
+    "sha256": "c064c007feee83b3ce40ad4ca7f424200b6dee966a25b8b5abf527422c4eb848"
+  },
+  "source_digest": "c064c007feee83b3ce40ad4ca7f424200b6dee966a25b8b5abf527422c4eb848",
+  "sources": {
+    "README.md": {
+      "sha256": "c064c007feee83b3ce40ad4ca7f424200b6dee966a25b8b5abf527422c4eb848"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 2 ≤ n →\n    let Label := Fin n × Fin n\n    let State := Label → ℂ\n    let Operator := Matrix Label Label ℂ\n    let LocalOperator := Matrix (Fin n) (Fin n) ℂ\n    let inner := fun (v w : State) =>\n      Finset.univ.sum fun x : Label => star (v x) * w x\n    let orthonormal := fun (basis : Label → State) =>\n      ∀ i j : Label, inner (basis i) (basis j) = (if i = j then 1 else 0)\n    let ldoi := fun (v : State) =>\n      ∀ x y : Label,\n        ¬ (x = y ∨ (x.1 = x.2 ∧ y.1 = y.2) ∨ x = (y.2, y.1)) →\n          v x * star (v y) = 0\n    let expectation := fun (M : Operator) (v : State) =>\n      (Finset.univ.sum fun x : Label =>\n        Finset.univ.sum fun y : Label => star (v x) * M x y * v y).re\n    let positive := fun (M : Operator) =>\n      M.conjTranspose = M ∧ ∀ v : State, 0 ≤ expectation M v\n    let partialTranspose := fun (M : Operator) (x y : Label) =>\n      M (y.1, x.2) (x.1, y.2)\n    let actAlice := fun (K : LocalOperator) (v : State) (x : Label) =>\n      Finset.univ.sum fun a : Fin n => K x.1 a * v (a, x.2)\n    let actBob := fun (K : LocalOperator) (v : State) (x : Label) =>\n      Finset.univ.sum fun b : Fin n => K x.2 b * v (x.1, b)\n    ∀ basis : Label → State, orthonormal basis → (∀ l : Label, ldoi (basis l)) →\n      let weight : ℝ := 1 / (n : ℝ) ^ 2\n      let pptScores : Set ℝ := {p : ℝ |\n        ∃ M : Label → Operator,\n          (∀ l : Label, positive (M l) ∧ positive (partialTranspose (M l))) ∧\n          Finset.univ.sum M = 1 ∧\n          p = weight * Finset.univ.sum (fun l : Label => expectation (M l) (basis l))}\n      let loccScores : Set ℝ := {p : ℝ |\n        ∃ rounds width : ℕ, 0 < width ∧\n          ∃ (alice : List (Fin width) → Bool)\n            (kraus : List (Fin width) → Fin width → LocalOperator)\n            (guess : List (Fin width) → Label)\n            (state : List (Fin width) → Label → State),\n            state [] = basis ∧\n            (∀ h : List (Fin width), h.length < rounds →\n              (Finset.univ.sum (fun a : Fin width => (kraus h a).conjTranspose * kraus h a) = 1) ∧\n              (∀ (a : Fin width) (l : Label),\n                state (a :: h) l =\n                  if alice h = true then actAlice (kraus h a) (state h l)\n                  else actBob (kraus h a) (state h l))) ∧\n            p = weight * (Finset.univ.sum fun l : Label =>\n              Finset.univ.sum fun (path : Fin rounds → Fin width) =>\n                let h := List.ofFn path\n                if guess h = l then\n                  Finset.univ.sum fun x : Label => Complex.normSq (state h l x)\n                else 0)}\n      sSup loccScores = sSup pptScores\n",
+    "state": "preparing",
+    "target_digest": "fd569b012b5a292e77ed8b8e50e4e1d57a72ea46d355393ee7d0115c0352f6ea"
+  },
+  "target_id": "proposition"
+}

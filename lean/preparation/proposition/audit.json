@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Dimension two is included, as in the source setup on page four and the two-qubit case of Corollary Twelve. Dimension one is excluded by the explicit lower bound.",
+      "clause": "dimension-basis-uniform-prior",
+      "conclusion": "Each basis appears with the same probability on every label. Target line twenty-nine forms the reciprocal of the squared real local dimension and applies it in both scores.",
+      "definitions": "The two coordinate spaces each have the given dimension. Their tensor product has the square of that dimension, so the pair label indexes both its coordinate vectors and all ensemble guesses.",
+      "dependencies": "The identification uses finite-dimensional complex linear algebra, the two subsystem dimensions on page four, and the paper convention for uniform orthonormal-basis ensembles.",
+      "hypotheses": "The Kronecker inner product identities require unit length and pairwise orthogonality for a family of the full dimension. Linear independence and cardinality then give spanning.",
+      "nonvacuity": "The full computational product basis meets every inner product and invariance condition for each permitted dimension, as illustrated by Example Five on page nine.",
+      "quantifiers": "The source ranges over each integer local dimension at least two and every full orthonormal LDOI basis in that dimension. The finite label pair ranges over all ordered pairs.",
+      "scope_and_credit": "Johnston and Russo pose the question for every uniform orthonormal LDOI basis. Zero-based pair labels encode cardinality without adding a structural constraint on the ordering.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The condition allows product vectors and zero coefficients. At dimension two it gives the diagonal and the single paired block of the X-state pattern on page five.",
+      "clause": "ldoi-projectors",
+      "conclusion": "The target zeros exactly the entries between different characters, while allowing the diagonal block and each two-dimensional paired block. This is the fixed-point condition from Equations Seven through Ten.",
+      "definitions": "At a matrix position the pure projector is the state coordinate times the conjugate of the other coordinate. Diagonal sign conjugation preserves exactly the entries between identical sign characters.",
+      "dependencies": "The twirl is the average over a finite sign group and projects onto its invariant operators. Its entrywise description on page five gives the same block condition as Lean.",
+      "hypotheses": "All diagonal vectors have the trivial sign character. Each unordered distinct pair has the product character of its two signs, equal for the two reversed coordinates and distinct from other pairs.",
+      "nonvacuity": "A computational basis projector has only one potential nonzero diagonal entry and is invariant under every sign conjugation. A vector supported in one paired block also gives an invariant projector.",
+      "quantifiers": "For each basis label the condition is imposed on its pure projector, and every ordered pair of computational coordinates is tested for membership in the same block.",
+      "scope_and_credit": "The paper describes the basis intrinsically on pages two and nine. Equation Twenty-One as printed can fail orthogonality for complex coefficients, so the intrinsic projector and orthonormality conditions express the stated class.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An effect may be zero, permitting guesses that never occur. Each effect is bounded above by the identity because the other effects are positive and all sum to the identity.",
+      "clause": "povm-and-average-success",
+      "conclusion": "Line thirty-four gives the uniform average of the correct-guess quadratic forms. The score is the same linear functional of a POVM used for the two measurement classes.",
+      "definitions": "The Lean double sum is the Hermitian quadratic form of the effect on the input vector. Its real part gives the real trace pairing with the pure-state projector.",
+      "dependencies": "Pages three and four define correct-identification probability as the prior-weighted trace pairing. The Hermitian condition makes every individual quadratic form real.",
+      "hypotheses": "Every effect is Hermitian with nonnegative quadratic form and the complete collection sums to the identity in line thirty-three. These are the POVM constraints of Equation Four.",
+      "nonvacuity": "The measurement that assigns the identity effect to one guess and zero to all other guesses is feasible and has success equal to the uniform prior of the chosen label.",
+      "quantifiers": "There is one effect for each ensemble label, and positivity tests every complex vector in the full joint space. The success objective sums all correct-label probabilities.",
+      "scope_and_credit": "This is the minimum-error objective described in the Johnston and Russo preliminaries. Every outcome gives a guess, with the full ensemble included in the average.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero effects are allowed and remain zero under partial transpose. An identity effect is fixed by transposition and is valid in dimension two and all greater dimensions.",
+      "clause": "ppt-admissibility-and-optimum",
+      "conclusion": "The finite-dimensional effect domain is closed and bounded by the identity effect bounds, hence compact. The continuous linear score attains its maximum and that value equals its real supremum.",
+      "definitions": "The target transposes the first row and column coordinates and retains the second ones, as its definition on lines twenty-two and twenty-three specifies. This is the partial transpose in Equation One.",
+      "dependencies": "Johnston and Russo use first-subsystem transpose and the full PPT primal on pages three and four. Compactness uses finite dimension, closed positive cones and completeness.",
+      "hypotheses": "The target imposes positivity, transposed positivity and completeness jointly, exactly the constraints in the primal program of Equation Four.",
+      "nonvacuity": "The one-guess POVM with one identity effect and all other effects zero is PPT. Its score lies in the nonempty set of values, which is bounded above by one.",
+      "quantifiers": "Every effect in the same label-indexed POVM must be positive both before and after transposition on the first subsystem. The supremum ranges over all such measurements.",
+      "scope_and_credit": "The target uses the full PPT admissible set from the primary source. The restricted dual bound and the Fourier value in Example Seventeen are separate results.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Depth zero represents a fixed guess. Width one represents a deterministic local Kraus operation. Reversed branch histories correspond bijectively to the indexed leaf paths.",
+      "clause": "locc-carrier-and-score",
+      "conclusion": "Fixed width and depth within a tree suffice by padding with impossible outcomes and identity continuations. The branch sum is the same average correct-identification probability as the source objective.",
+      "definitions": "Each internal node specifies complete local Kraus operators acting on one tensor factor. Terminal outcomes contribute their squared branch norm precisely for a matching guess.",
+      "dependencies": "Chitambar, Leung, Mančinska, Ozols and Winter give the finite-round inclusion and its closure bound in Section Two, subsection Two. Forgetting the final instrument output and evaluating a POVM score are continuous, so the supremum agrees.",
+      "hypotheses": "Kraus outcomes can be refined and retained as classical history. The reachable local space on a refined branch has dimension at most the input local dimension, so isometric coordinates compress it and completeness can be filled in on the unused complement.",
+      "nonvacuity": "A depth-zero, width-one tree makes a fixed guess. Kraus completeness conserves total branch mass for each normalized input, which bounds the sum of correctly guessed leaves by one.",
+      "quantifiers": "Each score is obtained from some finite depth and positive finite width. The local instrument and next acting party may depend on the complete prior history.",
+      "scope_and_credit": "The carrier comparison is a mathematical correspondence using the cited LOCC hierarchy and Kraus description. The target quantifies all finite widths and depths and then takes the supremum.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The target includes the two-qubit setting where the authors obtain equality. The comparison is between scores even in settings where the LOCC supremum may be approached only by a sequence.",
+      "clause": "universal-equality",
+      "conclusion": "The proposition is the equality of optimum values requested in Section Four, first open question. Its negation gives some valid basis with strictly greater PPT success by the hierarchy.",
+      "definitions": "The two real suprema optimize the same uniform correct-guess probability. The left score set is for finite LOCC trees and the right score set is for PPT POVMs.",
+      "dependencies": "The source reduction uses the closure correspondence for LOCC and finite-dimensional compactness for PPT. Neither permits inference of universal equality from a lower-bound example.",
+      "hypotheses": "The paper hierarchy in Equation Three places LOCC inside PPT. Classical communication and shared outcomes are accounted for by the local history in the Lean model.",
+      "nonvacuity": "For each input the two probability sets are nonempty and bounded, using the fixed guess and conservation of total probability. The real supremum in either class is therefore meaningful.",
+      "quantifiers": "The equality is inside the universal dimension and basis binders of lines four and twenty-eight. It must hold separately for each valid uniform basis ensemble.",
+      "scope_and_credit": "Johnston and Russo ask this in the conclusion and before Corollary Sixteen. Example Seventeen asks separately about its prescribed Fourier lower bound and Conjecture One asks about unambiguous PPT discrimination.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b3e0a24b6aa188ee354228fde23ae8166ada89b6ed8caa4baa0b826865e78db2",
+  "repository": "lean4human/L4H-20261211-211932-0C71-LocalAndPositivePartialTransposeDiscriminationAgree",
+  "reviewer_operation": "site-review-s1Og8PdhtU0tVXSmZakZv3fBa-63Edw3APg2PVo2K-Y",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed April 2026 preprint explicitly asks the full universal equality on page twenty and repeats it before Corollary Sixteen on page seventeen. The anchors cover the local dimension, complete orthonormal basis, uniform prior, LDOI pure-projector condition, admissible measurements, average correct guess score and equality of the optimized values. Pages two and nine describe the basis class intrinsically. This resolves the complex-coefficient issue in the printed parameterization using the paper’s own preceding definition of invariant operators. The Fourier lower bound, finite-dimensional checked subclasses, nonuniform priors and the unambiguous discrimination conjecture have separate scopes.",
+  "source_digest": "c064c007feee83b3ce40ad4ca7f424200b6dee966a25b8b5abf527422c4eb848",
+  "target_id": "proposition"
+}
