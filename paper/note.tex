@@ -1,0 +1,373 @@
+% Mathesis LaTeX template for research papers and short notes.
+% Shared typography: A4, 11pt, one column, 1in margins, Latin Modern,
+% and a common counter for mathematical environments.
+% Replace the upper-case placeholders and adapt the sections to the argument.
+% There is no required page count, section count or coverage table.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={A strict LOCC--PPT gap for a uniform two-qutrit LDOI basis},pdfauthor={Zijing Xu and The Omega Institute},pdfsubject={Quantum state discrimination; CC BY 4.0}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% The title states the result and the question it answers.
+\title{A strict LOCC--PPT gap for a uniform two-qutrit LDOI basis}
+\author{Zijing Xu
+\and The Omega Institute\\\small A project of ChronoAI Pte. Ltd., Singapore}
+\date{30 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+% State the question, principal result, exact scope and proof idea.
+% Mention formal verification here only when it is part of the contribution.
+We construct an orthonormal basis of two qutrits whose states are locally
+diagonally orthogonally invariant and give them equal priors. The
+optimal success probability under positive-partial-transpose
+measurements is \(37/75+7\sqrt{3}/150\). The supremum under local
+operations and classical communication is smaller by at least
+\(2^{-24}\). The proof follows a branch along which the loss relative to
+the PPT optimum remains small per unit trace. The branch then cannot
+end at a single guess. The PPT certificate and finite-round gap have
+been verified in Lean.
+\end{abstract}
+
+\section{Introduction}
+
+Johnston and Russo~\cite[Sec.~4, first question]{jr} ask whether the
+optimal probability for discriminating a uniformly chosen state from a
+complete orthonormal locally diagonally orthogonally invariant (LDOI)
+basis is the same under positive-partial-transpose (PPT) measurements
+and local operations with classical communication (LOCC). Their
+Example~17 uses a Fourier basis on the diagonal subspace and
+equal-amplitude vectors on its two-dimensional off-diagonal blocks.
+An explicit finite-round protocol attains the PPT value in that
+equal-amplitude example~\cite{equal}. We keep the Fourier diagonal
+block and use unequal amplitudes on the other blocks. Their Example~18
+uses unequal amplitudes with a different diagonal block and compares
+the PPT optimum with a restricted dual upper bound. These
+distinctions are relevant even in local dimension three.
+
+\section{Main result}
+
+Let \(Q=\{0,1,2\}\), write \(ij\) for \((i,j)\), and let
+\(\omega=(-1+\mathrm i\sqrt3)/2\). Our nine states are
+\begin{align*}
+ \phi_{ii}&=3^{-1/2}\sum_{a\in Q}\omega^{ia}|aa\rangle
+           &&(i\in Q),\\
+ \phi_{ij}&=\tfrac45|ij\rangle+\tfrac35|ji\rangle,\qquad
+ \phi_{ji}=\tfrac35|ij\rangle-\tfrac45|ji\rangle
+           &&(i<j).
+\end{align*}
+The first three form a Fourier basis of the diagonal subspace. Each
+of the other pairs is an orthonormal basis of its own disjoint
+two-dimensional subspace. A diagonal sign matrix \(S\) acts by
+\(S\otimes S\) as the identity on the diagonal block and by a
+single sign on each off-diagonal block. It therefore fixes each
+rank-one state projector by conjugation.
+
+For a measurement \((M_l)_{l\in Q^2}\), its success is
+\[
+ p(M)=\frac19\sum_{l\in Q^2}\langle\phi_l,M_l\phi_l\rangle.
+\]
+We write \(\Gamma\) for transposition on the first tensor factor.
+The PPT condition is \(M_l\succeq0\), \(M_l^\Gamma\succeq0\)
+for all \(l\), and \(\sum_lM_l=I\).
+
+\begin{theorem}\label{thm:main}
+For the uniform ensemble above, the PPT optimum is
+\[
+ V=\frac{37}{75}+\frac{7\sqrt3}{150}.
+\]
+Every finite-round LOCC protocol has success strictly below
+\(V-2^{-24}\). The LOCC supremum is at most \(V-2^{-24}\).
+\end{theorem}
+
+\subsection{The PPT certificate}
+
+Set
+\[
+ c=\frac{12}{25}-\frac{7}{50\sqrt3},\qquad
+ e=\frac12+\frac{7}{25\sqrt3},\qquad
+ \gamma=\frac{7}{50\sqrt3},\qquad
+ \mu=\frac{2+\sqrt3}{4},\qquad \nu=\frac{2-\sqrt3}{4}.
+\]
+Thus \(\mu+\nu=1\), \(\mu\nu=1/16\), \(c>1/3+1/16\),
+\(e>1/2\) and \(\gamma>1/16\), using \(5/3<\sqrt3<2\).
+For any positive semidefinite \(M\), write \(m_x=\langle x|M|x\rangle\)
+for its masses, and define
+\[
+ C(M)=c\sum_i m_{ii}+e\sum_{i\ne j}m_{ij},\qquad
+ s_l(M)=C(M)-\langle\phi_l,M\phi_l\rangle .
+\]
+The functionals \(C,s_l\) are real-linear on Hermitian matrices.
+
+If \(M^\Gamma\succeq0\), a two-by-two principal minor of
+\(M^\Gamma\) and the arithmetic--geometric mean inequality give
+\[
+ |\langle aa|M|bb\rangle|
+   \le \sqrt{m_{ab}m_{ba}}\le (m_{ab}+m_{ba})/2.
+\]
+For a diagonal label, every coefficient in \(\phi_{ii}\) has
+modulus \(1/\sqrt3\). Summing the preceding estimate over \(a,b\)
+bounds the expectation by \(\operatorname{tr}M/3\). In particular,
+\begin{equation}\label{eq:diag-slack}
+ s_{ii}(M)\geq \operatorname{tr}M/16.
+\end{equation}
+For \(l=ij\) with \(i\ne j\), let \(\sigma=1\) if \(i<j\) and
+\(\sigma=-1\) if \(i>j\). Use the variables
+\[
+ a=m_{ii},\quad b=m_{jj},\quad m=m_{ij},\quad k=m_{ji},\quad
+ t=\sigma\,\operatorname{Re}\langle ij|M|ji\rangle .
+\]
+The principal minor bounds on \(M\) and \(M^\Gamma\) give
+\(t^2\le mk\) and \(t^2\le ab\). Let \(E\) be the weighted mass
+in \(C(M)\) outside \(\{ii,jj,ij,ji\}\). Expanding the
+expectation gives the exact identity
+\begin{equation}\label{eq:slack}
+ s_{ij}(M)=E+cG+4\gamma H,\qquad
+ G=a+b-2t,\qquad H=\nu m+\mu k-t/2 .
+\end{equation}
+Indeed the cross term in that expectation is \(24t/25\);
+\(c+\gamma=12/25\), \(e-16/25=4\gamma\nu\) and
+\(e-9/25=4\gamma\mu\). All terms of~\eqref{eq:slack}
+are nonnegative. For \(G\) this follows from \(2t\le a+b\).
+For \(H\) use \(\nu m+\mu k\geq2\sqrt{\mu\nu mk}=\sqrt{mk}/2
+\geq t/2\). It follows that for any PPT measurement,
+\[
+ 9p(M)\leq\sum_l C(M_l)=C(I)=3c+6e=9V.
+\]
+
+To attain this bound, give each diagonal guess the zero effect. For
+\(l=ij\), \(i\ne j\), take the rank-one effect of
+\(\sqrt\mu|ij\rangle+\sigma\sqrt\nu|ji\rangle\) and add
+\(\tfrac14(|ii\rangle\langle ii|+|jj\rangle\langle jj|)\).
+The cross entries are \(\sigma/4\), since \(\sqrt{\mu\nu}=1/4\).
+Under \(\Gamma\) these entries move to the diagonal-pair block.
+There they give the rank-one effect of
+\((|ii\rangle+\sigma|jj\rangle)/2\); the other entries become a
+nonnegative diagonal block. The effects for a pair \(ij,ji\) add
+to unit masses on \(ij,ji\) and half masses on \(ii,jj\). Each
+diagonal coordinate occurs in two pairs, so completeness follows.
+For each of the six off-diagonal guesses the correct expectation is
+\[
+ 16\mu/25+9\nu/25+6/25=37/50+7\sqrt3/100 .
+\]
+The remaining three expectations are zero. Averaging gives \(V\).
+
+\subsection{Small slack constrains the diagonal masses}
+
+For any Hermitian matrix \(M\), define
+\[
+ D_i(M)=m_{ii}-\frac14\sum_{j\ne i}(m_{ij}+m_{ji}).
+\]
+We will use the following estimate for nine PPT effects with trace-one
+sum. Individual effects need not have trace one.
+\begin{lemma}\label{lem:defect}
+If each \(M_l\) and \(M_l^\Gamma\) is positive semidefinite,
+\(\operatorname{tr}\sum_lM_l=1\) and
+\(\Delta=\sum_l s_l(M_l)\), then
+\[
+ \left|D_i\left(\sum_l M_l\right)\right|
+ \leq 63\sqrt{\Delta}+23\Delta\qquad(i\in Q).
+\]
+In particular this quantity is strictly less than \(1/24\) when
+\(\Delta\leq 2^{-24}\).
+\end{lemma}
+\begin{proof}
+For a diagonal guess \(|D_i(M_l)|\leq\operatorname{tr}M_l\)
+because the masses are nonnegative and the coefficients in \(D_i\)
+have magnitude at most one. So~\eqref{eq:diag-slack} gives a
+bound of \(16s_l(M_l)\).
+
+For an off-diagonal guess use the notation of~\eqref{eq:slack} and
+write \(\delta=s_l(M_l)\). The trace assumption gives
+\(a+b\leq1\) and \(m+k\leq1\). By~\eqref{eq:slack},
+\(G\leq3\delta\), \(H\leq4\delta\) and \(E\leq\delta\).
+Then
+\[
+ (a-b)^2\leq G(a+b+2t)\leq 2G\leq 9\delta.
+\]
+The first inequality uses \(t^2\leq ab\). The second uses
+\(2t\leq a+b\) and \(G\geq0\). Put \(d=\sqrt3/2\) and
+\(u=(m-k)/4-dt\). Direct expansion gives
+\begin{align*}
+ (m+k-H)H-u^2 &= mk-t^2,\\
+ t-(m+k)/4 &= -H/2-du.
+\end{align*}
+The first identity gives \(|u|\leq2\sqrt{\delta}\) since
+\(H\geq0\) and \(m+k-H\leq1\); the second gives
+\(|t-(m+k)/4|\leq2\delta+2\sqrt{\delta}\) since \(0<d<1\).
+Also
+\[
+ |a-t|+|b-t|\leq G+|a-b|\leq3\delta+3\sqrt{\delta},
+\]
+by writing \(a-t=(G+a-b)/2\) and \(b-t=(G-a+b)/2\).
+Combining yields
+\begin{equation}\label{eq:offsets}
+ |a-(m+k)/4|+|b-(m+k)/4|\leq7\sqrt{\delta}+7\delta .
+\end{equation}
+Within the active four positions, \(D_i\) is one of the two deviations
+on the left of~\eqref{eq:offsets} or zero. The other positions contribute
+at most their unweighted total mass. This mass is at most \(16E\)
+because both weights exceed \(1/16\). Thus \(|D_i(M_l)|\leq
+7\sqrt{\delta}+23\delta\).
+All \(s_l(M_l)\) are nonnegative, so \(s_l(M_l)\leq\Delta\).
+Linearity and the triangle inequality now give the stated bound.
+Finally \(63/4096+23/2^{24}<1/24\).
+\end{proof}
+
+\subsection{Descent through the LOCC protocol}
+
+Represent a finite protocol by a rooted tree. Refine each local
+instrument to one Kraus operator per edge, whose squares sum to
+the identity at its node. Let \(A_h,B_h\) be the cumulative local
+Kraus products at history \(h\). With \(L_h=A_h^\dagger A_h\) and
+\(R_h=B_h^\dagger B_h\), the node effect is \(F_h=L_h\otimes R_h\).
+It is PPT, and the sum of the child effects equals \(F_h\).
+Let \(M_l(h)\) sum the leaf effects below \(h\) with guess \(l\).
+Each \(M_l(h)\) is PPT and \(\sum_lM_l(h)=F_h\). Define
+\[
+ T_h=\operatorname{tr}F_h,\qquad S_h=\sum_l s_l(M_l(h)).
+\]
+Both \(T_h\) and \(S_h\) add over the children. If \(T_h=0\) then
+all the positive \(M_l(h)\) vanish and \(S_h=0\). At the root,
+\(T_\varnothing=9\) and \(S_\varnothing=9(V-p)\), by completeness
+and the Born rule.
+
+Put \(\epsilon=2^{-24}\). Suppose \(S_\varnothing/T_\varnothing
+\leq\epsilon\). If a positive-trace internal node has ratio at most
+\(\epsilon\), one of its positive-trace children has ratio at most
+\(\epsilon\): the parent ratio is the weighted mean of those child
+ratios with weights proportional to their traces. Select such a
+child at each step until reaching a leaf. At every selected node
+apply Lemma~\ref{lem:defect} to the effects \(M_l(h)/T_h\).
+Let \(x_i,y_i\) be the diagonal distributions of
+\(L_h/\operatorname{tr}L_h\) and \(R_h/\operatorname{tr}R_h\).
+Then the diagonal masses of \(F_h/T_h\) are \(x_i y_j\), and
+\[
+ D_i(F_h/T_h)
+ =x_i y_i-\tfrac14\big[x_i(1-y_i)+(1-x_i)y_i\big]
+ =\tfrac14(6x_i y_i-x_i-y_i).
+\]
+The root has \(x_i=y_i=1/3\). At every step only one
+distribution changes, since one party acts. If \(y_i>1/6\)
+and a change on the other side made \(x_i\leq1/6\), then
+\[
+ 4D_i(F_h/T_h)=x_i(6y_i-1)-y_i\leq-1/6,
+\]
+contrary to \(|D_i(F_h/T_h)|<1/24\). Interchanging the sides
+gives the same implication. Hence all local diagonal probabilities
+stay above \(1/6\), so every diagonal mass of the normalized
+leaf effect is above \(1/36\).
+
+At a leaf the full ratio is the slack of one guess on its normalized
+effect. If this guess is diagonal, the ratio is at least \(1/16\) by
+\eqref{eq:diag-slack}. For an off-diagonal guess \(ij\), the diagonal
+coordinate \(kk\) with \(k\in Q\setminus\{i,j\}\) is outside its four
+active positions. The term \(E\) of~\eqref{eq:slack} is at least
+\(c m_{kk}>1/108\). Both cases contradict the ratio bound
+\(\epsilon\). Thus \(S_\varnothing>9\epsilon\), proving the claimed
+strict inequality for each finite tree.
+
+\subsection{From finite trees to the LOCC supremum}
+
+The square Kraus operators in the formal statement suffice for the
+success functional. To see this, refine each finite local
+instrument so that the classical history includes its Kraus index.
+Each cumulative local map then has domain \(\mathbb C^3\), so its
+range has dimension at most three. At each history choose an
+isometric identification of that range with a subspace of
+\(\mathbb C^3\), starting with the identity at the root. At an
+edge \(a\) the next Kraus operator maps the present range into
+the next cumulative range. In the chosen coordinates its
+restriction is a map between subspaces of \(\mathbb C^3\).
+The sum of the restricted adjoint products is the identity
+on the current subspace, by completeness of the original
+instrument. Extend the restrictions by zero on the orthogonal
+complement and add one filler Kraus operator with squared effect
+the projection onto the complement. That outcome has probability
+zero along the history being represented. Replacing each local
+instrument this way preserves all leaf probabilities.
+A finite tree can be padded with identity continuations and
+zero Kraus outcomes to give it a common depth and width.
+
+Chitambar et al.~\cite[Sec.~2.2 and Theorem~2]{locc} show that a
+finite-output, finite-round instrument admits a bounded number
+of intermediate outcomes at each step. They also give the inclusion
+\(\mathrm{LOCC}_{\mathbb N}\subseteq\mathrm{LOCC}
+\subseteq\overline{\mathrm{LOCC}_{\mathbb N}}\) for finite-output
+measurements viewed as instruments. Success is a continuous linear
+functional of the measurement effects. The bound
+\(p\leq V-\epsilon\) therefore holds on the closure and for the
+LOCC supremum. This proves Theorem~\ref{thm:main}.
+
+\section{Formal verification and methods}
+
+The verified Lean submission~\cite{proof} contains the basis,
+its positive-partial-transpose certificate, the quantitative
+small-slack bounds and the finite-tree descent. The public
+conclusion is the negation of the frozen universal equality for
+finite-round, finite-width protocols. It is derived using
+\texttt{Gap071.ppt\_sup} and \texttt{Gap071.locc\_score\_gap}.
+The extension to the standard LOCC closure in the preceding
+subsection is a paper argument using~\cite{locc}.
+
+Zijing Xu submitted the formal solution as \texttt{ryanhumesg}.
+The Omega Institute research workflow used Codex (GPT-6) to
+derive the compression of local Kraus maps to the attained
+three-dimensional ranges and verify the passage from the finite
+tree bound to the operational supremum. The same workflow
+checked the original Lean theorem against the statement in the
+source paper and the cited finite-outcome reduction. The Omega
+Institute is a project of ChronoAI Pte. Ltd., Singapore.
+The underlying proof is verified through Lean4Human.
+
+\begin{thebibliography}{9}
+\bibitem{jr}
+N. Johnston and V. Russo,
+\emph{Distinguishability of locally diagonal orthogonally invariant quantum states},
+Quantum \textbf{10}, 2275 (2026).
+\url{https://doi.org/10.22331/q-2026-11-18-2275}.
+First preprint and original locator:
+\url{https://arxiv.org/html/2604.12808v1#S4}.
+
+\bibitem{equal}
+The trureturing contributors,
+\emph{The Fourier LDOI LOCC lower bound is not tight},
+fixed repository record at commit
+\texttt{7396c022c9c5da20bffe5062e71d6b66d86f778a}.
+\url{https://github.com/the-omega-institute/trureturing/blob/7396c022c9c5da20bffe5062e71d6b66d86f778a/Problems/johnston-russo-2026-fourier-ldoi-locc-tightness.md}.
+
+\bibitem{locc}
+E. Chitambar, D. Leung, L. Man\v{c}inska, M. Ozols and A. Winter,
+\emph{Everything You Always Wanted to Know About LOCC
+(But Were Afraid to Ask)},
+Commun. Math. Phys. \textbf{328}, 303--326 (2014).
+\url{https://doi.org/10.1007/s00220-014-1953-9}.
+
+\bibitem{proof}
+Z. Xu,
+\emph{Lean formalization of the two-qutrit LDOI separation},
+Lean4Human, accepted proof commit
+\texttt{c13d36f85e0a007a751a33423514daa5bb9bb01e}.
+\url{https://github.com/lean4human/L4H-20261211-211932-0C71-LocalAndPositivePartialTransposeDiscriminationAgree/blob/c13d36f85e0a007a751a33423514daa5bb9bb01e/lean/proofs/proposition/Solution.lean}.
+\end{thebibliography}
+
+\smallskip
+\noindent\small Copyright \copyright\ 2026 Zijing Xu and The Omega Institute.
+Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0).
+\end{document}
